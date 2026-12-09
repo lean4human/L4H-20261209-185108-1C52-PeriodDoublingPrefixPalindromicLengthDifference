@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $u=\\varphi^\\omega(a)$ be the period-doubling word, the infinite fixed point beginning with $a$ of the substitution $\\varphi(a)=ab$ and $\\varphi(b)=aa$.",
+      "id": "period-doubling-word",
+      "lean_fragment": "def periodDoublingSubstitution (b : Bool) : List Bool := [false, !b]\n\n/-- Iterate a substitution, extending it to a finite word by concatenation. -/\ndef periodDoublingIterate {A : Type*} (substitution : A → List A) :\n    ℕ → List A → List A\n  | 0, word => word\n  | n + 1, word => (periodDoublingIterate substitution n word).flatMap substitution\n\n/-- The zero-based letters of the fixed point beginning with a. -/\ndef periodDoublingLetter (n : ℕ) : Bool :=\n  (periodDoublingIterate periodDoublingSubstitution (n + 1) [false])[n]?.getD false",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 0$, let $P(n)$ be the minimum number of nonempty palindromes whose concatenation is the length-$n$ prefix of $u$, with $P(0)=0$.",
+      "id": "prefix-palindromic-length",
+      "lean_fragment": "def periodDoublingPalFactors {A : Type*} (w : List A) (k : ℕ) : Prop :=\n  ∃ pieces : List (List A), pieces.flatten = w ∧ pieces.length = k ∧\n    ∀ p ∈ pieces, p ≠ [] ∧ List.Palindrome p\n\n/-- The minimum number of nonempty palindrome factors of `w`. -/\nnoncomputable def periodDoublingPalLength {A : Type*} (w : List A) : ℕ := by\n  classical\n  have existsFactorization : ∃ k, periodDoublingPalFactors w k := by\n    refine ⟨w.length, w.map (fun a => [a]), ?_, by simp, ?_⟩\n    · induction w with\n      | nil => rfl\n      | cons a w ih => simpa using congrArg (List.cons a) ih\n    · intro p hp\n      obtain ⟨a, _, rfl⟩ := List.mem_map.mp hp\n      exact ⟨by simp, List.Palindrome.singleton a⟩\n  exact Nat.find existsFactorization",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the integer sequence $d(n)=P(n+1)-P(n)$. Its values lie in $\\{-1,0,1\\}$ by Lemma 4.",
+      "id": "integer-first-difference",
+      "lean_fragment": "(fun n => (P (n + 1) : ℤ) - (P n : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 17 asserts that $d$ is not $2$-automatic. Equivalently, its $2$-kernel\n$$\\bigl\\{\\,(d(2^e n+r))_{n\\ge 0} : e\\in\\mathbb{N},\\ 0\\le r<2^e\\,\\bigr\\}$$\nis infinite. By Lemma 10 of the paper, it follows that $P$ is not $2$-regular.",
+      "id": "kernel-and-conjecture",
+      "lean_fragment": "def periodDoublingTwoKernel {A : Type*} (f : ℕ → A) : Set (ℕ → A) :=\n  {g | ∃ e r : ℕ, r < 2 ^ e ∧ g = fun n => f (2 ^ e * n + r)}\n\n/-- Frid–Laborde–Peltomäki, Conjecture 17, in its binary-kernel form. -/\ndef wishpool_target_prop : Prop :=\n  let P : ℕ → ℕ := fun n =>\n    periodDoublingPalLength (List.ofFn (fun i : Fin n => periodDoublingLetter i))\n  ¬ (periodDoublingTwoKernel (fun n => (P (n + 1) : ℤ) - (P n : ℤ))).Finite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word is fixed by the stated substitution and starting letter. Indices start at zero, and every binary-kernel subsequence is indexed over all nonnegative integers.",
+      "id": "fixed-word-and-indexing",
+      "lean_fragment": "def periodDoublingTwoKernel {A : Type*} (f : ℕ → A) : Set (ℕ → A) :=\n  {g | ∃ e r : ℕ, r < 2 ^ e ∧ g = fun n => f (2 ^ e * n + r)}\n\n/-- Frid–Laborde–Peltomäki, Conjecture 17, in its binary-kernel form. -/\ndef wishpool_target_prop : Prop :=\n  let P : ℕ → ℕ := fun n =>\n    periodDoublingPalLength (List.ofFn (fun i : Fin n => periodDoublingLetter i))\n  ¬ (periodDoublingTwoKernel (fun n => (P (n + 1) : ℤ) - (P n : ℤ))).Finite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ef0219b88ba712e5eccb971376b6f4fafa30672",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target asks for infinitude of the 2-kernel of the integer first difference of the minimum palindrome-factor count. This gives non-2-automaticity by the finite-kernel criterion and non-2-regularity of the prefix cost by Lemma 10.",
+      "credit": "Anna E. Frid, Enzo Laborde, and Jarkko Peltomäki pose Conjecture 17 in §5.1, p. 13, of arXiv:2009.02934v2. The later TrureTuring theorem result proves the integer difference kernel infinite at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The authors ask whether the prefix palindromic length of every k-automatic word is k-regular. The period-doubling word gives a specific test at base two.",
+      "statement": "Let $u=\\varphi^\\omega(a)$ be the period-doubling word, the infinite fixed point beginning with $a$ of the substitution $\\varphi(a)=ab$ and $\\varphi(b)=aa$. For each $n\\ge 0$, let $P(n)$ be the minimum number of nonempty palindromes whose concatenation is the length-$n$ prefix of $u$, with $P(0)=0$. Define the integer sequence $d(n)=P(n+1)-P(n)$. Its values lie in $\\{-1,0,1\\}$ by Lemma 4.\n\nConjecture 17 asserts that $d$ is not $2$-automatic. Equivalently, its $2$-kernel\n$$\\bigl\\{\\,(d(2^e n+r))_{n\\ge 0} : e\\in\\mathbb{N},\\ 0\\le r<2^e\\,\\bigr\\}$$\nis infinite. By Lemma 10 of the paper, it follows that $P$ is not $2$-regular.",
+      "title": "Non-automaticity of the period-doubling prefix palindromic length difference (Conjecture 17)"
+    },
+    "zh": {
+      "contribution": "Lean 目标断言前缀最少回文分解个数的整数差分具有无限 2-核。由有限核判据可得差分非 2-自动，再由引理 10 得到前缀回文长度非 2-正则。",
+      "credit": "Anna E. Frid、Enzo Laborde 和 Jarkko Peltomäki 在 arXiv:2009.02934v2 第 5.1 节第 13 页提出猜想 17。TrureTuring 在提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的定理 result 证明该整数差分的 2-核为无限集。",
+      "motivation": "论文询问每个 k-自动词的前缀回文长度序列是否 k-正则。倍周期词给出了基数为 2 的具体检验对象。",
+      "statement": "设 $u=\\varphi^\\omega(a)$ 为倍周期词，即替换 $\\varphi(a)=ab$、$\\varphi(b)=aa$ 以 $a$ 开头的无限不动点。对每个 $n\\ge 0$，令 $P(n)$ 为将 $u$ 的长度为 $n$ 的前缀写成非空回文的拼接所需的最少回文个数，约定 $P(0)=0$。定义整数序列 $d(n)=P(n+1)-P(n)$。由原文引理 4，$d$ 的值均属于 $\\{-1,0,1\\}$。\n\n猜想 17 断言 $d$ 不是 $2$-自动序列。等价地，$d$ 的 $2$-核\n$$\\bigl\\{\\,(d(2^e n+r))_{n\\ge 0} : e\\in\\mathbb{N},\\ 0\\le r<2^e\\,\\bigr\\}$$\n是无限集。由原文引理 10 可推出 $P$ 不是 $2$-正则序列。",
+      "title": "倍周期词前缀回文长度差分的非自动性（猜想 17）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-185108-1C52-PeriodDoublingPrefixPalindromicLengthDifference",
+  "review_scope": {
+    "boundary_cases": "The empty prefix has cost zero, the next cost is one, every substitution iterate used for lookup covers its index, and e=r=0 returns the difference sequence itself.",
+    "correspondence": {
+      "conclusion": "The 2-kernel of the literal integer first difference is infinite. Lemma 10 on p. 4 gives non-2-regularity of the prefix cost from non-2-automaticity of the difference.",
+      "correspondence": "The Boolean substitution reproduces the two images, List.ofFn builds the prefix, Nat.find takes the minimum, ℤ subtraction gives the signed difference, and Set.Finite negated gives the desired kernel size.",
+      "definitions": "Use the substitution on p. 12, the prefix cost on p. 1, the difference on p. 2, and the binary specialization of the kernel in Definition 7 on p. 3.",
+      "hypotheses": "The word is the fixed point beginning at a with the two specified images. The nonnegative indices and strict remainder bound are the conventions of Definition 7.",
+      "reviewer": "site-review-NQtbKRKiOssBjvQPUiw7Mlvrw3H2rT_CQQNyrY6-aNI",
+      "scope": "The target records the period-doubling assertion in Conjecture 17 in its equivalent kernel form. The stated regularity consequence follows by Lemma 10. The paper discusses complexity, morphicity, and Fibonacci questions separately.",
+      "source_statement": "ArXiv:2009.02934v2, §5.1, Conjecture 17, p. 13 states non-2-automaticity of the period-doubling PPL difference and hence non-2-regularity of the prefix palindromic length."
+    },
+    "dependencies": "The source equivalence uses Definition 7 and the finite-kernel characterization on p. 3, with Lemma 4 ensuring a finite alphabet. Lemma 10 gives the regularity consequence. Mathlib supplies the definitions used by the frozen target.",
+    "domains": "Letters are Boolean codes for a and b, all indices and factor counts are natural numbers, and differences are integers. The 2-kernel is a set of functions ℕ → ℤ.",
+    "nonvacuity": "The 2-uniform substitution gives a total infinite fixed point, singleton pieces always give a palindrome factorization, and the zero address contributes a defined kernel element.",
+    "preparer": "site-publication-2ef0219b88ba712e5eccb971376b6f4fafa30672",
+    "reviewer": "site-review-NQtbKRKiOssBjvQPUiw7Mlvrw3H2rT_CQQNyrY6-aNI",
+    "source_sha256": "b1c332e6e6a9f6c46f1ab07b6c92853fe61c9a07c2dd4221573ddda74f4065f3",
+    "target_digest": "5e8f265781a6ad87f256aad9037398abf45b235c2e83457314c6a1b91a1be80c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anna E. Frid",
+      "Enzo Laborde",
+      "Jarkko Peltomäki"
+    ],
+    "locator": "arXiv:2009.02934v2, §5.1, Conjecture 17, p. 13. The substitution is on p. 12.",
+    "path": "README.md",
+    "prior_credit": "Frid, Laborde, and Peltomäki proposed Conjecture 17 after computing lower bounds for the size of the difference sequence’s 2-kernel. Their Lemma 10 gives the stated consequence for 2-regularity. TrureTuring’s later Lean formalization proves that the integer difference sequence has an infinite 2-kernel.",
+    "revision": "2ef0219b88ba712e5eccb971376b6f4fafa30672",
+    "sha256": "b1c332e6e6a9f6c46f1ab07b6c92853fe61c9a07c2dd4221573ddda74f4065f3"
+  },
+  "source_digest": "b1c332e6e6a9f6c46f1ab07b6c92853fe61c9a07c2dd4221573ddda74f4065f3",
+  "sources": {
+    "README.md": {
+      "sha256": "b1c332e6e6a9f6c46f1ab07b6c92853fe61c9a07c2dd4221573ddda74f4065f3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The period-doubling substitution, with `false` for a and `true` for b. -/\ndef periodDoublingSubstitution (b : Bool) : List Bool := [false, !b]\n\n/-- Iterate a substitution, extending it to a finite word by concatenation. -/\ndef periodDoublingIterate {A : Type*} (substitution : A → List A) :\n    ℕ → List A → List A\n  | 0, word => word\n  | n + 1, word => (periodDoublingIterate substitution n word).flatMap substitution\n\n/-- The zero-based letters of the fixed point beginning with a. -/\ndef periodDoublingLetter (n : ℕ) : Bool :=\n  (periodDoublingIterate periodDoublingSubstitution (n + 1) [false])[n]?.getD false\n\n/-- The finite word `w` admits a factorization into `k` nonempty palindromes. -/\ndef periodDoublingPalFactors {A : Type*} (w : List A) (k : ℕ) : Prop :=\n  ∃ pieces : List (List A), pieces.flatten = w ∧ pieces.length = k ∧\n    ∀ p ∈ pieces, p ≠ [] ∧ List.Palindrome p\n\n/-- The minimum number of nonempty palindrome factors of `w`. -/\nnoncomputable def periodDoublingPalLength {A : Type*} (w : List A) : ℕ := by\n  classical\n  have existsFactorization : ∃ k, periodDoublingPalFactors w k := by\n    refine ⟨w.length, w.map (fun a => [a]), ?_, by simp, ?_⟩\n    · induction w with\n      | nil => rfl\n      | cons a w ih => simpa using congrArg (List.cons a) ih\n    · intro p hp\n      obtain ⟨a, _, rfl⟩ := List.mem_map.mp hp\n      exact ⟨by simp, List.Palindrome.singleton a⟩\n  exact Nat.find existsFactorization\n\n/-- The set of infinite subsequences obtained from all binary-kernel addresses. -/\ndef periodDoublingTwoKernel {A : Type*} (f : ℕ → A) : Set (ℕ → A) :=\n  {g | ∃ e r : ℕ, r < 2 ^ e ∧ g = fun n => f (2 ^ e * n + r)}\n\n/-- Frid–Laborde–Peltomäki, Conjecture 17, in its binary-kernel form. -/\ndef wishpool_target_prop : Prop :=\n  let P : ℕ → ℕ := fun n =>\n    periodDoublingPalLength (List.ofFn (fun i : Fin n => periodDoublingLetter i))\n  ¬ (periodDoublingTwoKernel (fun n => (P (n + 1) : ℤ) - (P n : ℤ))).Finite\n",
+    "state": "preparing",
+    "target_digest": "5e8f265781a6ad87f256aad9037398abf45b235c2e83457314c6a1b91a1be80c"
+  },
+  "target_id": "proposition"
+}

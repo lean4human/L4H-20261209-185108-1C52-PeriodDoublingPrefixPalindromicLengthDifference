@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 the first iterate begins with false. For all n the iterate has length 2^(n+1)>n, so the default letter is outside the actual evaluation path.",
+      "clause": "period-doubling-word",
+      "conclusion": "The iterates on a are nested initial segments, so extraction at index n of the (n+1)st iterate gives the fixed-point letter.",
+      "definitions": "With false for a and true for b, the image [false, !b] gives ab on input a and aa on input b. The iterate applies the substitution to a whole word by concatenation.",
+      "dependencies": "Definition 5 on p. 3 identifies the fixed point of a prolongable uniform substitution. The specific images appear in §5.1 on p. 12.",
+      "hypotheses": "The substitution has constant length two and the image of a starts with a. These data select the fixed point starting with a.",
+      "nonvacuity": "The nested prefixes have unbounded length, giving a defined letter at each natural index and hence an infinite word.",
+      "quantifiers": "The statement singles out one binary infinite word and defines its letter at every index n in ℕ.",
+      "scope_and_credit": "Frid, Laborde, and Peltomäki specify the period-doubling word in §5.1. The frozen target uses precisely their starting letter and their two images.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=0 the prefix and factor list are empty and the feasible count is zero, so the least count is P(0)=0.",
+      "clause": "prefix-palindromic-length",
+      "conclusion": "Nat.find selects the least feasible number of pieces, which is the prefix palindromic length defined in §1.",
+      "definitions": "List.ofFn takes the ordered prefix. The factor predicate requires the ordered pieces to flatten to that prefix and counts exactly the nonempty palindromes in the list.",
+      "dependencies": "The prefix convention is on p. 1 and PPL_u(0)=0 is in Definition 3 on p. 2. The frozen Lean target uses List.ofFn and Nat.find.",
+      "hypotheses": "Each piece must be nonempty and satisfy List.Palindrome. Adjacent pieces concatenate in their listed order to give the entire prefix.",
+      "nonvacuity": "The singleton decomposition supplies a feasible count for every finite word. Its factors are all nonempty palindromes.",
+      "quantifiers": "For each n in ℕ, the prefix has one entry per i in Fin n and its cost is minimized over all natural factor counts and all lists of pieces.",
+      "scope_and_credit": "The authors define the cost of the prefix starting at position zero. The minimization here is over that prefix’s factorizations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the one-letter prefix has cost one and the empty prefix has cost zero, yielding d(0)=1 as in Definition 3.",
+      "clause": "integer-first-difference",
+      "conclusion": "The target uses d(n)=P(n+1)−P(n) with the sign order from Definition 3. Lemma 4 places every value in {−1,0,1}.",
+      "definitions": "Both P(n+1) and P(n) are coerced to ℤ before subtracting. This is the integer difference of the two natural prefix costs.",
+      "dependencies": "Definition 3 and Lemma 4 on p. 2 provide the difference and its bound. The bound supplies the finite alphabet used in the automaticity criterion on p. 3.",
+      "hypotheses": "The prefix costs come from the same fixed word. The finite set of values follows from Lemma 4 applied to these costs.",
+      "nonvacuity": "Both minima exist by the singleton factorization, so every difference and the initial difference are defined.",
+      "quantifiers": "Definition 3 and the Lean function take the successive prefix lengths for each n in ℕ, including n=0.",
+      "scope_and_credit": "The statement attributes the bound to the original authors’ Lemma 4. The Lean expression represents the sequence itself in ℤ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The admissible pair e=0 and r=0 supplies d itself. For all other valid addresses, n=0 gives the initial value d(r).",
+      "clause": "kernel-and-conjecture",
+      "conclusion": "Negation of Set.Finite asserts the infinite 2-kernel. The criterion on p. 3 gives non-2-automaticity, and Lemma 10 then gives non-2-regularity of P.",
+      "definitions": "The set builder uses the subsequence n ↦ d(2^e*n+r) with base two. Equal functions represent the same kernel element.",
+      "dependencies": "Definition 7 and the finite-kernel criterion on p. 3 justify the Lean formulation. Lemma 10 on p. 4 identifies the regularity consequence.",
+      "hypotheses": "Lemma 4 gives a finite alphabet for the difference sequence, and the fixed period-doubling word determines every prefix cost.",
+      "nonvacuity": "Each address defines an entire infinite sequence and (0,0) is admissible. Infinitude requires infinitely many distinct functions.",
+      "quantifiers": "Each kernel element is a function on all n in ℕ with an address e,r in ℕ and r<2^e. The conclusion concerns the set of all such functions.",
+      "scope_and_credit": "The paper poses Conjecture 17 on p. 13. The fixed TrureTuring result proves the same integer-kernel claim. The implication in Lemma 10 accounts for the stated consequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 gives the empty prefix. The zero exponent admits residue zero and returns the original difference sequence.",
+      "clause": "fixed-word-and-indexing",
+      "conclusion": "The single proposition tests infinitude for the prescribed whole difference sequence with the full range of kernel addresses.",
+      "definitions": "The word is the fixed point on a from the two stated images. Its prefixes are generated by List.ofFn from position zero and the subsequences are functions ℕ → ℤ.",
+      "dependencies": "Pages 1–3 establish zero-based infinite-word indexing, the value for the empty prefix and the kernel convention. Page 12 fixes the substitution.",
+      "hypotheses": "The starting letter, substitution and address condition determine exactly the sequences under discussion. The proposition has no extra antecedent.",
+      "nonvacuity": "The fixed word exists by the nested iterates, and the domain ℕ contains every index used at every admissible address.",
+      "quantifiers": "The prefix length and sequence positions range over ℕ. The exponent and residue in a kernel address also range over ℕ.",
+      "scope_and_credit": "These are the conventions of the cited version of the article. The target fixes the period-doubling word and formalizes Conjecture 17.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "47f2a6a7d174751333bd5ee450240962757888bc7056d431447289a32c55bbb6",
+  "repository": "lean4human/L4H-20261209-185108-1C52-PeriodDoublingPrefixPalindromicLengthDifference",
+  "reviewer_operation": "site-review-NQtbKRKiOssBjvQPUiw7Mlvrw3H2rT_CQQNyrY6-aNI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses account for the fixed word, length of each zero-based prefix, existence and minimality of its nonempty palindrome factorization, empty prefix, signed first difference, and the 2-kernel over all exponents, residues and indices. Definition 7 and the finite-kernel criterion give the equivalence with Conjecture 17. Lemma 4 provides the finite alphabet, and Lemma 10 gives the stated non-2-regularity consequence. The clauses apply to the source’s entire fixed-word claim.",
+  "source_digest": "b1c332e6e6a9f6c46f1ab07b6c92853fe61c9a07c2dd4221573ddda74f4065f3",
+  "target_id": "proposition"
+}
