@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-185108-1C52-PeriodDoublingPrefixPalindromicLengthDifference",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $u=\\varphi^\\omega(a)$ be the period-doubling word, the infinite fixed point beginning with $a$ of the substitution $\\varphi(a)=ab$ and $\\varphi(b)=aa$. For each $n\\ge 0$, let $P(n)$ be the minimum number of nonempty palindromes whose concatenation is the length-$n$ prefix of $u$, with $P(0)=0$. Define the integer sequence $d(n)=P(n+1)-P(n)$. Its values lie in $\\{-1,0,1\\}$ by Lemma 4.\n\nConjecture 17 asserts that $d$ is not $2$-automatic. Equivalently, its $2$-kernel\n$$\\bigl\\{\\,(d(2^e n+r))_{n\\ge 0} : e\\in\\mathbb{N},\\ 0\\le r<2^e\\,\\bigr\\}$$\nis infinite. By Lemma 10 of the paper, it follows that $P$ is not $2$-regular.",
+          "title": "Non-automaticity of the period-doubling prefix palindromic length difference (Conjecture 17)",
+          "value": "An affirmative result gives a 2-automatic word whose prefix palindromic length sequence is not 2-regular."
+        },
+        "zh": {
+          "statement": "设 $u=\\varphi^\\omega(a)$ 为倍周期词，即替换 $\\varphi(a)=ab$、$\\varphi(b)=aa$ 以 $a$ 开头的无限不动点。对每个 $n\\ge 0$，令 $P(n)$ 为将 $u$ 的长度为 $n$ 的前缀写成非空回文的拼接所需的最少回文个数，约定 $P(0)=0$。定义整数序列 $d(n)=P(n+1)-P(n)$。由原文引理 4，$d$ 的值均属于 $\\{-1,0,1\\}$。\n\n猜想 17 断言 $d$ 不是 $2$-自动序列。等价地，$d$ 的 $2$-核\n$$\\bigl\\{\\,(d(2^e n+r))_{n\\ge 0} : e\\in\\mathbb{N},\\ 0\\le r<2^e\\,\\bigr\\}$$\n是无限集。由原文引理 10 可推出 $P$ 不是 $2$-正则序列。",
+          "title": "倍周期词前缀回文长度差分的非自动性（猜想 17）",
+          "value": "若猜想成立，倍周期词将给出前缀回文长度序列非 2-正则的 2-自动词实例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anna E. Frid",
+          "Enzo Laborde",
+          "Jarkko Peltomäki"
+        ],
+        "locator": "arXiv:2009.02934v2, §5.1, Conjecture 17, p. 13. The substitution is on p. 12.",
+        "path": "README.md",
+        "prior_credit": "Frid, Laborde, and Peltomäki proposed Conjecture 17 after computing lower bounds for the size of the difference sequence’s 2-kernel. Their Lemma 10 gives the stated consequence for 2-regularity. TrureTuring’s later Lean formalization proves that the integer difference sequence has an infinite 2-kernel.",
+        "revision": "2ef0219b88ba712e5eccb971376b6f4fafa30672",
+        "sha256": "b1c332e6e6a9f6c46f1ab07b6c92853fe61c9a07c2dd4221573ddda74f4065f3"
+      },
+      "state": "preparing",
+      "target_digest": "5e8f265781a6ad87f256aad9037398abf45b235c2e83457314c6a1b91a1be80c"
+    }
+  }
 }
