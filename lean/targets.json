@@ -24,6 +24,30 @@
           "value": "若猜想成立，倍周期词将给出前缀回文长度序列非 2-正则的 2-自动词实例。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty prefix has cost zero, the next cost is one, every substitution iterate used for lookup covers its index, and e=r=0 returns the difference sequence itself.",
+        "correspondence": {
+          "conclusion": "The 2-kernel of the literal integer first difference is infinite. Lemma 10 on p. 4 gives non-2-regularity of the prefix cost from non-2-automaticity of the difference.",
+          "correspondence": "The Boolean substitution reproduces the two images, List.ofFn builds the prefix, Nat.find takes the minimum, ℤ subtraction gives the signed difference, and Set.Finite negated gives the desired kernel size.",
+          "definitions": "Use the substitution on p. 12, the prefix cost on p. 1, the difference on p. 2, and the binary specialization of the kernel in Definition 7 on p. 3.",
+          "hypotheses": "The word is the fixed point beginning at a with the two specified images. The nonnegative indices and strict remainder bound are the conventions of Definition 7.",
+          "reviewer": "site-review-NQtbKRKiOssBjvQPUiw7Mlvrw3H2rT_CQQNyrY6-aNI",
+          "scope": "The target records the period-doubling assertion in Conjecture 17 in its equivalent kernel form. The stated regularity consequence follows by Lemma 10. The paper discusses complexity, morphicity, and Fibonacci questions separately.",
+          "source_statement": "ArXiv:2009.02934v2, §5.1, Conjecture 17, p. 13 states non-2-automaticity of the period-doubling PPL difference and hence non-2-regularity of the prefix palindromic length."
+        },
+        "dependencies": "The source equivalence uses Definition 7 and the finite-kernel characterization on p. 3, with Lemma 4 ensuring a finite alphabet. Lemma 10 gives the regularity consequence. Mathlib supplies the definitions used by the frozen target.",
+        "domains": "Letters are Boolean codes for a and b, all indices and factor counts are natural numbers, and differences are integers. The 2-kernel is a set of functions ℕ → ℤ.",
+        "evidence": {
+          "audit_sha256": "8fe21e3e908a25e1c462f06b567aed9ceaa75fb4ea94d5c917291d0765f52ed1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "47f2a6a7d174751333bd5ee450240962757888bc7056d431447289a32c55bbb6"
+        },
+        "nonvacuity": "The 2-uniform substitution gives a total infinite fixed point, singleton pieces always give a palindrome factorization, and the zero address contributes a defined kernel element.",
+        "preparer": "site-publication-2ef0219b88ba712e5eccb971376b6f4fafa30672",
+        "reviewer": "site-review-NQtbKRKiOssBjvQPUiw7Mlvrw3H2rT_CQQNyrY6-aNI",
+        "source_sha256": "b1c332e6e6a9f6c46f1ab07b6c92853fe61c9a07c2dd4221573ddda74f4065f3",
+        "target_digest": "5e8f265781a6ad87f256aad9037398abf45b235c2e83457314c6a1b91a1be80c"
+      },
       "source": {
         "authors": [
           "Anna E. Frid",
@@ -36,7 +60,7 @@
         "revision": "2ef0219b88ba712e5eccb971376b6f4fafa30672",
         "sha256": "b1c332e6e6a9f6c46f1ab07b6c92853fe61c9a07c2dd4221573ddda74f4065f3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5e8f265781a6ad87f256aad9037398abf45b235c2e83457314c6a1b91a1be80c"
     }
   }
